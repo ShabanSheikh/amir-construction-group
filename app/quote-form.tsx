@@ -55,8 +55,8 @@ export function QuoteForm() {
         onWhatsApp(event.currentTarget);
       }}
     >
-      <h3>Send a job note</h3>
-      <p className="form-note">This opens WhatsApp with your message ready to send. Nothing is stored on this page.</p>
+      <h3>Request a quote</h3>
+      <p className="form-note">Opens WhatsApp with your message ready to send for a fast site visit. Nothing is stored on this page.</p>
       <label>
         Name
         <input name="name" type="text" autoComplete="name" required maxLength={80} />

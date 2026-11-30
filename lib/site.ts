@@ -1,5 +1,7 @@
 export const WHATSAPP = "923498901846";
 export const EMAIL = "groupamirconstruction@gmail.com";
+export const PHONE_PRIMARY = "+923498901846";
+export const PHONE_SECONDARY = "+923554266675";
 
 export const services = [
   {
@@ -57,21 +59,90 @@ export const services = [
   },
 ] as const;
 
+/** Honest proof points — no invented project counts. */
+export const trustStats = [
+  { value: "10", label: "Service lines", urdu: "خدمات" },
+  { value: "1", label: "Team for build & finish", urdu: "تعمیر تا فنش" },
+  { value: "GB", label: "Based in Jutial, Gilgit", urdu: "جوتیال، گلگت" },
+  { value: "24/7", label: "WhatsApp enquiry", urdu: "واٹس ایپ رابطہ" },
+] as const;
+
+export const strengths = [
+  {
+    title: "Local site knowledge",
+    text: "Work planned for Gilgit conditions — mountain weather, local materials and Jutial access — not a distant office guess.",
+    urdu: "گلگت کے موسم، مقامی مواد اور جوتیال تک رسائی کے مطابق منصوبہ بندی۔",
+  },
+  {
+    title: "Clear scope before work",
+    text: "We talk through drawings, materials and budget so the theka or job starts with a shared understanding.",
+    urdu: "نقشہ، مواد اور بجٹ پہلے طے — پھر کام شروع۔",
+  },
+  {
+    title: "Build through finishing",
+    text: "Structure, plumbing, electrical, paint and interiors stay under one roof so you are not chasing separate crews.",
+    urdu: "ڈھانچہ سے پلمبنگ، بجلی، روغن اور انٹیریئر تک ایک ہی ٹیم۔",
+  },
+  {
+    title: "Direct line to the team",
+    text: "Call or WhatsApp the numbers on this page. No call-centre layer between you and the people on site.",
+    urdu: "براہِ راست کال یا واٹس ایپ — درمیان میں کوئی کال سینٹر نہیں۔",
+  },
+] as const;
+
+export const workItems = [
+  {
+    title: "Residential builds",
+    caption: "Homes finished for living — from structure to exterior.",
+    urdu: "رہائشی تعمیرات",
+    image: "home" as const,
+  },
+  {
+    title: "Sites in progress",
+    caption: "Active builds under supervision, against Gilgit’s mountain backdrop.",
+    urdu: "جاری تعمیرات",
+    image: "site" as const,
+  },
+  {
+    title: "Trade finishing",
+    caption: "Plumbing, electrical, paint, ceilings and repair on new or older properties.",
+    urdu: "فنشنگ اور مرمت",
+    image: "finish" as const,
+  },
+  {
+    title: "Land & property",
+    caption: "Plots, sales and rentals matched to what you need in Gilgit.",
+    urdu: "زمین اور پراپرٹی",
+    image: "land" as const,
+  },
+] as const;
+
+export const areas = [
+  { name: "Jutial", note: "Near Public Chowk — our base" },
+  { name: "Gilgit city", note: "Homes, shops and commercial work" },
+  { name: "Gilgit-Baltistan", note: "Builds and property enquiries across the region" },
+] as const;
+
 export const steps = [
   {
     number: "01",
-    title: "Tell us the work",
-    text: "A new build, a theka, a repair, or a plot. Send a message with what you need.",
+    title: "Share the job",
+    text: "A new build, a theka, a repair, or a plot. Message us with the site and what you need.",
   },
   {
     number: "02",
-    title: "We look and quote",
-    text: "We talk through the site, the drawings and the budget before work begins.",
+    title: "Site & scope",
+    text: "We review the place, drawings and budget so the plan is clear before anyone starts.",
   },
   {
     number: "03",
-    title: "We build and finish",
-    text: "Construction through paint, plumbing, electrical and interior, with one team.",
+    title: "Build & finish",
+    text: "Construction through paint, plumbing, electrical and interior — one coordinated crew.",
+  },
+  {
+    number: "04",
+    title: "Handover",
+    text: "Walk through the finished work with you and close out any remaining points.",
   },
 ] as const;
 
@@ -80,7 +151,8 @@ export const jsonLd = {
   "@type": "GeneralContractor",
   name: "Amir Construction Group",
   alternateName: "ACG",
-  description: "Construction, real estate, plumbing, electrical and painting in Gilgit.",
+  description:
+    "Construction, theka contracting, engineering, real estate, plumbing, electrical, painting and renovation in Gilgit, Gilgit-Baltistan.",
   image: "/cover.jpg",
   address: {
     "@type": "PostalAddress",
@@ -90,8 +162,8 @@ export const jsonLd = {
     addressCountry: "PK",
   },
   email: EMAIL,
-  telephone: ["+923498901846", "+923554266675"],
-  areaServed: "Gilgit",
+  telephone: [PHONE_PRIMARY, PHONE_SECONDARY],
+  areaServed: ["Gilgit", "Jutial", "Gilgit-Baltistan"],
   sameAs: [
     "https://www.facebook.com/amirconstructiongroup/",
     "https://www.instagram.com/amirconstructiongroup1/",

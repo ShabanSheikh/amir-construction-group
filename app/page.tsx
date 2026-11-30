@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { QuoteForm } from "./quote-form";
 import { SiteHeader } from "./site-header";
-import { jsonLd, services, steps } from "@/lib/site";
+import { areas, jsonLd, services, steps, strengths, trustStats, workItems } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -12,17 +12,37 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main">
         <section className="hero" aria-label="Amir Construction Group">
-          <Image
-            src="/cover.jpg"
-            alt="Amir Construction Group banner: a finished house and a building under construction against the mountains of Gilgit, with the ACG mark."
-            width={960}
-            height={384}
-            preload
-            sizes="100vw"
-          />
+          <div className="hero-media">
+            <Image
+              src="/cover.jpg"
+              alt="Amir Construction Group: a finished house and a building under construction against the mountains of Gilgit."
+              width={1920}
+              height={768}
+              priority
+              sizes="100vw"
+            />
+          </div>
+          <div className="hero-panel">
+            <p className="hero-brand">Amir Construction Group</p>
+            <h1>Build. Contract. Finish.</h1>
+            <p className="hero-lead">
+              Construction, theka and property from Jutial — one team from drawings to the last coat of paint.
+            </p>
+            <p className="urdu hero-urdu" dir="rtl" lang="ur">
+              تعمیر، ٹھیکہ، پراپرٹی اور فنشنگ — گلگت میں ایک ہی ٹیم۔
+            </p>
+            <div className="hero-actions">
+              <a className="btn" href="https://wa.me/923498901846" target="_blank" rel="noopener noreferrer">
+                WhatsApp quote
+              </a>
+              <a className="btn ghost" href="#contact">
+                Request a visit
+              </a>
+            </div>
+          </div>
         </section>
 
-        <div className="rail">
+        <div className="rail" aria-label="Quick contact">
           <p>Near Public Chowk, Jutial, Gilgit</p>
           <p>
             <a href="https://wa.me/923498901846" target="_blank" rel="noopener noreferrer">
@@ -34,16 +54,30 @@ export default function HomePage() {
           </p>
         </div>
 
+        <section className="trust" aria-label="At a glance">
+          <ul>
+            {trustStats.map((stat) => (
+              <li key={stat.label}>
+                <span className="trust-value">{stat.value}</span>
+                <span className="trust-label">{stat.label}</span>
+                <span className="urdu trust-urdu" dir="rtl" lang="ur">
+                  {stat.urdu}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="intro" id="about">
           <div className="intro-copy">
             <p className="eyebrow">Gilgit-Baltistan</p>
-            <h1>From the drawing to the last coat of paint.</h1>
+            <h2>A local contractor for the full job</h2>
             <p className="urdu" dir="rtl" lang="ur">
-              تعمیر، ٹھیکہ، پراپرٹی اور فنشنگ — گلگت میں ایک ہی ٹیم۔
+              جوتیال میں مقامی کنسٹرکشن گروپ — نقشے سے لے کر فنش تک۔
             </p>
             <p>
-              Amir Construction Group is a construction company in Jutial, Gilgit. The work runs from new buildings
-              and theka contracts to plans, property, plumbing, electrical, paint, ceilings and repair.
+              Amir Construction Group works from Near Public Chowk, Jutial. The path stays simple: tell us the work,
+              agree the scope, then build and finish without handing you off to five different crews.
             </p>
           </div>
           <ul className="intro-points">
@@ -75,8 +109,90 @@ export default function HomePage() {
           </ol>
         </section>
 
-        <section className="steps" aria-labelledby="steps-title">
-          <h2 id="steps-title">How a job starts</h2>
+        <section className="why" id="why" aria-labelledby="why-title">
+          <div className="section-head">
+            <p className="eyebrow">Why ACG</p>
+            <h2 id="why-title">Built the way Gilgit jobs need</h2>
+            <p className="urdu section-urdu" dir="rtl" lang="ur">
+              ہمیں کیوں منتخب کریں
+            </p>
+          </div>
+          <ul className="why-list">
+            {strengths.map((item) => (
+              <li key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <p className="urdu" dir="rtl" lang="ur">
+                  {item.urdu}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="work" id="work" aria-labelledby="work-title">
+          <div className="section-head">
+            <p className="eyebrow">Our work</p>
+            <h2 id="work-title">What the jobs look like</h2>
+            <p className="urdu section-urdu" dir="rtl" lang="ur">
+              ہمارا کام
+            </p>
+            <p className="section-note">
+              From finished homes to active sites and trade finishing — the same cover of mountain work we show on
+              Facebook.
+            </p>
+          </div>
+          <ul className="work-grid">
+            {workItems.map((item) => (
+              <li key={item.title} className={`work-item work-${item.image}`}>
+                <div className="work-visual" aria-hidden={item.image === "finish" || item.image === "land"}>
+                  {item.image === "home" || item.image === "site" ? (
+                    <Image
+                      src="/cover.jpg"
+                      alt=""
+                      width={960}
+                      height={640}
+                      sizes="(max-width: 860px) 100vw, 50vw"
+                    />
+                  ) : null}
+                </div>
+                <div className="work-copy">
+                  <h3>{item.title}</h3>
+                  <p className="urdu" dir="rtl" lang="ur">
+                    {item.urdu}
+                  </p>
+                  <p>{item.caption}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="areas" aria-labelledby="areas-title">
+          <div className="areas-inner">
+            <div>
+              <p className="eyebrow">Coverage</p>
+              <h2 id="areas-title">Where we work</h2>
+              <p className="urdu" dir="rtl" lang="ur">
+                ہم کہاں کام کرتے ہیں
+              </p>
+            </div>
+            <ul>
+              {areas.map((area) => (
+                <li key={area.name}>
+                  <strong>{area.name}</strong>
+                  <span>{area.note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="steps" id="process" aria-labelledby="steps-title">
+          <h2 id="steps-title">How a job moves</h2>
+          <p className="urdu steps-urdu" dir="rtl" lang="ur">
+            کام کا طریقہ
+          </p>
           <ol>
             {steps.map((step) => (
               <li key={step.number}>
@@ -140,16 +256,22 @@ export default function HomePage() {
         </section>
       </main>
       <footer className="site-footer">
-        <p>Amir Construction Group · Near Public Chowk, Jutial, Gilgit</p>
-        <p>
+        <div>
+          <p className="footer-brand">Amir Construction Group</p>
+          <p>Near Public Chowk, Jutial, Gilgit · Gilgit-Baltistan</p>
+        </div>
+        <div className="footer-links">
+          <a href="tel:+923498901846">0349 8901846</a>
+          <a href="https://wa.me/923498901846" target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
           <a href="https://www.facebook.com/amirconstructiongroup/" target="_blank" rel="noopener noreferrer">
             Facebook
           </a>
-          {" · "}
           <a href="https://www.instagram.com/amirconstructiongroup1/" target="_blank" rel="noopener noreferrer">
             Instagram
           </a>
-        </p>
+        </div>
       </footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>

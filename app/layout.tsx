@@ -25,9 +25,9 @@ const urdu = Noto_Nastaliq_Urdu({
 });
 
 export const metadata: Metadata = {
-  title: "Amir Construction Group | Construction & Finishing in Gilgit",
+  title: "Amir Construction Group | Construction, Theka & Finishing in Gilgit",
   description:
-    "Amir Construction Group (ACG) in Jutial, Gilgit. Construction, contracting, engineering, real estate, plumbing, electrical, painting, ceilings and renovation.",
+    "Amir Construction Group (ACG) near Public Chowk, Jutial, Gilgit. Construction, theka contracting, engineering, real estate, plumbing, electrical, painting, ceilings and renovation across Gilgit-Baltistan.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
