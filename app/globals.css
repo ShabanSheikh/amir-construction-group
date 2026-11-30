@@ -18,7 +18,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Barlow", "Segoe UI", sans-serif;
+  font-family: var(--font-barlow), "Segoe UI", sans-serif;
   font-size: 1.05rem;
   line-height: 1.55;
 }
@@ -73,7 +73,7 @@ a { color: inherit; }
 .brand-mark span {
   display: block;
   transform: skewX(12deg);
-  font-family: "Oswald", sans-serif;
+  font-family: var(--font-oswald), sans-serif;
   font-weight: 700;
   letter-spacing: 0.04em;
   font-size: 1.25rem;
@@ -83,7 +83,7 @@ a { color: inherit; }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
 
 .brand-name {
-  font-family: "Oswald", sans-serif;
+  font-family: var(--font-oswald), sans-serif;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -174,20 +174,25 @@ a { color: inherit; }
 .eyebrow {
   margin: 0 0 0.4rem;
   color: var(--red-deep);
-  font-family: "Oswald", sans-serif;
+  font-family: var(--font-oswald), sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-size: 0.82rem;
 }
 
-h1, h2, h3 { font-family: "Oswald", sans-serif; font-weight: 600; letter-spacing: 0.01em; line-height: 1.05; }
+h1, h2, h3 {
+  font-family: var(--font-oswald), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
 
 h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); margin: 0 0 0.8rem; max-width: 14ch; }
 
 h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0; }
 
 .urdu {
-  font-family: "Noto Nastaliq Urdu", serif;
+  font-family: var(--font-urdu), serif;
   font-size: 1.15rem;
   line-height: 2.1;
   margin: 0.4rem 0 1rem;
@@ -239,7 +244,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0; }
   content: counter(service, decimal-leading-zero);
   display: block;
   color: var(--red);
-  font-family: "Oswald", sans-serif;
+  font-family: var(--font-oswald), sans-serif;
   letter-spacing: 0.08em;
   font-size: 0.85rem;
   margin-bottom: 0.35rem;
@@ -277,7 +282,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0; }
 }
 
 .steps li span {
-  font-family: "Oswald", sans-serif;
+  font-family: var(--font-oswald), sans-serif;
   color: var(--red);
   font-size: 1.4rem;
   letter-spacing: 0.06em;
